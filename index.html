@@ -188,3 +188,19 @@ if(AD_CLIENT&&AD_SLOT){
  (window.adsbygoogle=window.adsbygoogle||[]).push({});
 }
 </script>
+
+<!-- ADSTERRA 320x50 banner, below the game. OFF until BANNER_SRC is filled in. -->
+<div id="banner" style="width:320px;height:50px;margin:24px auto 0" hidden></div>
+<script>
+// Paste the full https:// invoke.js address from the Adsterra dashboard's banner code.
+// Adults only: the publisher account holder must be 18+. Turn on the strictest ad filters first.
+const BANNER_SRC='';
+if(BANNER_SRC.startsWith('https://')){
+ const f=document.createElement('iframe');
+ f.width=320;f.height=50;f.scrolling='no';f.title='Advertisement';f.style.border='0';
+ // Sandboxed: the ad cannot redirect or cover the game page
+ f.sandbox='allow-scripts allow-popups allow-popups-to-escape-sandbox';
+ f.srcdoc="<body style='margin:0'><script>atOptions={key:'6d676a16e07b41055f692d8780420906',format:'iframe',height:50,width:320,params:{}}<\/script><script src='"+BANNER_SRC+"'><\/script>";
+ const box=document.getElementById('banner');box.append(f);box.hidden=false;
+}
+</script>
